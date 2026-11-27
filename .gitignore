@@ -23,3 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 guide.md
+docs/interview/teacher.md
+docs/interview/welcome.md
+docs/interview/questions.md
+docs/interview/QA-eng.md
+docs/interview/QA.md
+
