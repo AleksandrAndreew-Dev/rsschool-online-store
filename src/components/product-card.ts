@@ -8,7 +8,8 @@ export function ProductCard(product: Product, onAdd: (product: Product) => void)
     className: 'card',
   });
   const children: HTMLElement[] = [];
-
+  const base = import.meta.env.BASE_URL;
+  const toPublic = (path: string) => `${base}${path.replace(/^\.\//, '')}`;
   const img = createEl({
     tag: 'img',
     className: 'card__img',
@@ -20,17 +21,17 @@ export function ProductCard(product: Product, onAdd: (product: Product) => void)
   const formLower = (product.form ?? '').toLowerCase();
 
   if (product.image && product.category === 'Медтехника') {
-    img.src = product.image;
+    img.src = toPublic(product.image);
   } else if (product.category === 'Лексредства') {
     if (formLower.includes('табл')) {
-      img.src = './assets/images/drugs/tablets.jpg';
+      img.src = toPublic('./assets/images/drugs/tablets.jpg');
     } else if (formLower.includes('капс')) {
-      img.src = './assets/images/drugs/caps.jpg';
+      img.src = toPublic('./assets/images/drugs/caps.jpg');
     } else if (product.image) {
       img.src = product.image;
     }
   } else if (product?.category?.includes('БАД')) {
-    img.src = './assets/images/bads/bad.jpg';
+    img.src = toPublic('./assets/images/bads/bad.jpg');
   } else if (product.image) {
     img.src = product.image;
   }
